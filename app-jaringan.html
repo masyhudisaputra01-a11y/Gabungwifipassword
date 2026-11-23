@@ -22,7 +22,7 @@
 <meta name="theme-color" content="#05070A">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Data Inet">
@@ -474,6 +474,58 @@
   .map-legend i{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
   .imp-warn{ font-size:11.5px; color:var(--ink-soft); line-height:1.6; margin-top:10px; padding:9px 11px; border-radius:10px; background:var(--warn-bg); border:1px solid rgba(251,191,36,.3); }
   .imp-warn b{ color:var(--ink); }
+
+  /* --- v2.3 tampilan --- */
+  .filter-bar{ display:flex; gap:8px; margin-top:8px; align-items:stretch; }
+  .filter-bar select.loc-filter{ flex:1; margin-top:0 !important; min-width:0; }
+  .filter-toggle{ display:flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--line); color:var(--ink); border-radius:12px; padding:0 14px; font-size:13px; font-weight:600; font-family:var(--font-body); cursor:pointer; white-space:nowrap; }
+  .filter-toggle svg{ width:15px; height:15px; }
+  .filter-toggle .chev{ transition:transform .2s; width:12px; height:12px; }
+  .filter-toggle[aria-expanded="true"] .chev{ transform:rotate(180deg); }
+  .filter-badge{ background:var(--gold); color:#041014; border-radius:999px; font-size:10.5px; font-weight:800; min-width:18px; height:18px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px; }
+  .filter-panel{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:8px; padding:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; }
+  .filter-panel select.loc-filter{ margin:0 !important; font-size:12.5px; }
+  .filter-panel .filter-reset{ grid-column:1 / -1; background:none; border:1px dashed var(--line); color:var(--ink-soft); border-radius:10px; padding:8px; font-size:12px; cursor:pointer; font-family:var(--font-body); }
+  .active-filters{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .active-filters:empty{ display:none; }
+  .af-chip{ display:inline-flex; align-items:center; gap:6px; background:var(--gold-bg, rgba(34,211,238,.12)); border:1px solid var(--gold); color:var(--gold-soft, var(--gold)); border-radius:999px; padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; font-family:var(--font-body); }
+  .af-chip svg{ width:10px; height:10px; }
+  #alertStack:not(.alerts-open) .alert-extra{ display:none; }
+  .alert-more{ width:100%; background:none; border:1px dashed var(--line); color:var(--ink-soft); border-radius:12px; padding:9px; font-size:12.5px; font-weight:600; cursor:pointer; margin:2px 0 12px; font-family:var(--font-body); }
+  .form-section{ display:flex; align-items:center; gap:10px; margin:22px 0 12px; font-size:11px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:var(--ink-faint); }
+  .form-section:first-child{ margin-top:2px; }
+  .form-section::after{ content:''; flex:1; height:1px; background:var(--line); }
+  .rec-card{ touch-action:pan-y; }
+  .rec-card.swipe-r{ box-shadow:inset 8px 0 0 #34D399; }
+  .rec-card.swipe-l{ box-shadow:inset -8px 0 0 #FB923C; }
+  .settings-section.collapsible{ border-bottom:1px solid var(--line); padding-bottom:8px; margin-bottom:12px; }
+  .settings-section.collapsible > h3{ cursor:pointer; display:flex; align-items:center; justify-content:space-between; padding:6px 0; margin-bottom:10px; }
+  .settings-section.collapsible > h3::after{ content:''; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(45deg); transition:transform .2s; margin-right:4px; }
+  .settings-section.collapsed > h3::after{ transform:rotate(-45deg); }
+  .settings-section.collapsed > *:not(h3){ display:none; }
+  .settings-section.collapsed > h3{ margin-bottom:0; }
+  .map-offline{ display:flex; align-items:center; justify-content:center; height:100%; min-height:120px; padding:20px; text-align:center; color:var(--ink-faint); font-size:12.5px; }
+  .si{ display:inline-flex; vertical-align:-2px; }
+  .si svg{ display:block; }
+
+  /* --- v2.4 --- */
+  .banner-card{ display:flex; gap:10px; align-items:center; background:var(--card); border:1px solid var(--gold); border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:12.5px; color:var(--ink); }
+  .banner-card .bc-txt{ flex:1; line-height:1.45; } .banner-card b{ display:block; font-size:13px; }
+  .banner-card button{ background:var(--gold); color:#041014; border:0; border-radius:10px; padding:8px 12px; font-weight:700; font-size:12px; cursor:pointer; font-family:var(--font-body); }
+  .banner-card button.ghost{ background:none; color:var(--ink-soft); border:1px solid var(--line); }
+  .photo-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .photo-grid img{ width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; border:1px solid var(--line); cursor:pointer; }
+  .photo-view{ position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; }
+  .photo-view img{ max-width:100%; max-height:72vh; border-radius:10px; }
+  .photo-view .pv-btns{ display:flex; gap:10px; } .photo-view button{ padding:10px 16px; border-radius:10px; border:0; font-weight:700; cursor:pointer; }
+  .trend-bars{ display:flex; align-items:flex-end; gap:6px; height:96px; margin-top:8px; }
+  .trend-bars .tb{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-size:10px; color:var(--ink-faint); gap:3px; }
+  .trend-bars .tb i{ display:block; width:100%; background:var(--gold); border-radius:5px 5px 0 0; min-height:2px; }
+  .trend-bars .tb span{ color:var(--ink); font-weight:700; font-size:10.5px; }
+  .maint-item{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); font-size:12.5px; }
+  .maint-item:last-child{ border-bottom:0; } .maint-item .mi-t{ flex:1; line-height:1.4; } .maint-item small{ display:block; color:var(--ink-faint); }
+  .maint-item.late small.mi-d{ color:#F87171; } .maint-item.soon small.mi-d{ color:#FBBF24; }
+  .maint-item button{ background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:6px 9px; font-size:11.5px; cursor:pointer; font-family:var(--font-body); }
   .mttr-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; }
   .mttr-grid b{ display:block; font-size:20px; font-family:var(--font-display); color:var(--ink); }
   .mttr-grid span{ font-size:9.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.4px; }
@@ -700,6 +752,11 @@
   .print-head img{width:52px; height:52px; object-fit:contain; flex-shrink:0;}
   .print-head h1{font-family:var(--font-display); font-size:18px; margin:0; color:#0B1F3A;}
   .print-head p{margin:2px 0 0; font-size:11px; color:#5B6472;}
+  .print-sign{ margin-top:28px; display:flex; justify-content:flex-end; font-size:12px; color:#0B1F3A; page-break-inside:avoid; }
+  .print-sign div{ text-align:center; min-width:220px; }
+  .print-sign .ttd{ height:64px; }
+  .print-sign b{ text-decoration:underline; }
+  .print-rekap{ font-family:var(--font-mono, monospace); font-size:12px; line-height:1.55; white-space:pre-wrap; color:#111; }
   .print-meta{font-size:11px; color:#5B6472; margin-bottom:12px; display:flex; justify-content:space-between;}
   table.print-table{width:100%; border-collapse:collapse; font-size:10.5px;}
   table.print-table th, table.print-table td{border:1px solid #ccc; padding:5px 6px; text-align:left; vertical-align:top;}
@@ -778,6 +835,8 @@
   <!-- DASHBOARD -->
   <section class="view active" id="view-dashboard">
     <h2 class="section-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Ringkasan</span></h2>
+    <div id="onboardCard"></div>
+    <div id="backupBanner"></div>
     <div id="alertStack"></div>
     <div class="hero-card">
       <div class="hero-flex">
@@ -814,6 +873,12 @@
     <h2 class="section-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Penanganan Gangguan</span> <small>Ont Los &amp; Dyingasp</small></h2>
     <div class="hero-card" id="mttrCard"></div>
 
+    <h2 class="section-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/></svg>Tren Gangguan</span></h2>
+    <div class="hero-card" id="trendCard"></div>
+
+    <h2 class="section-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 17 9 11 13 15 21 7"/></svg>Jadwal Perawatan</span></h2>
+    <div class="hero-card" id="maintCard"></div>
+
     <h2 class="section-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Bandwidth</span> <small>berdasarkan paket</small></h2>
     <div class="hero-card" id="bwBars"></div>
 
@@ -836,13 +901,7 @@
       </button>
     </div>
     <div id="locMap"></div>
-    <div class="map-legend">
-      <span><i style="background:#22D3EE;"></i>Normal</span>
-      <span><i style="background:#FBBF24;"></i>Isolir</span>
-      <span><i style="background:#FB923C;"></i>Ont Los</span>
-      <span><i style="background:#C084FC;"></i>Ont Dyingasp</span>
-      <span><i style="background:#F87171;"></i>Nonaktif</span>
-    </div>
+    <div class="map-legend" id="mapLegend"></div>
     <div class="map-toolbar">
       <button type="button" id="editMapBtn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -857,7 +916,8 @@
     <h2 class="section-title" style="margin-top:2px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Pencarian Data</span></h2>
     <div class="search-wrap">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="searchInput" placeholder="Cari nama ruangan, Customer ID, Serial, Nama WiFi...">
+      <input type="text" id="searchInput" list="searchSuggest" autocomplete="off" placeholder="Cari nama ruangan, Customer ID, Serial, Nama WiFi...">
+      <datalist id="searchSuggest"></datalist>
       <button type="button" class="search-clear-btn" id="searchClearBtn" title="Hapus pencarian">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
       </button>
@@ -866,29 +926,40 @@
     <div class="chip-row" id="paketChips">
       <button class="chip active" data-paket="ALL">Semua</button>
     </div>
-    <select class="loc-filter" id="locFilter"><option value="ALL">Semua Lokasi</option></select>
-    <select class="loc-filter" id="odpFilter" style="margin-top:6px;"><option value="ALL">Semua ODP</option></select>
-    <select class="loc-filter" id="paketFilter" style="margin-top:6px;"><option value="ALL">Semua Jenis Paket</option></select>
-    <select class="loc-filter" id="bwFilter" style="margin-top:6px;"><option value="ALL">Semua Bandwidth</option></select>
-    <select class="loc-filter" id="sortSelect" style="margin-top:6px;">
-      <option value="default">Urutkan: Terbaru Diubah</option>
-      <option value="status_problem">Status: Bermasalah di Atas</option>
-      <option value="nama_asc">Nama Ruangan (A-Z)</option>
-      <option value="nama_desc">Nama Ruangan (Z-A)</option>
-      <option value="instalasi_desc">Tgl Instalasi (Terbaru)</option>
-      <option value="instalasi_asc">Tgl Instalasi (Terlama)</option>
-      <option value="kontrak_asc">Kontrak Akan Habis Duluan</option>
-    </select>
-    <select class="loc-filter" id="statusFilter" style="margin-top:6px;">
-      <option value="ALL">Semua Status</option>
-      <option value="MASALAH">Bermasalah (Isolir, Ont Los, Dyingasp)</option>
-      <option value="BERULANG">Gangguan berulang (3x+ dalam 30 hari)</option>
-      <option value="AKTIF">Aktif</option>
-      <option value="NONAKTIF">Nonaktif</option>
-      <option value="ISOLIR">Isolir</option>
-      <option value="ONT LOS">Ont Los</option>
-      <option value="ONT DYINGASP">Ont Dyingasp</option>
-    </select>
+    <div class="filter-bar">
+      <button type="button" class="filter-toggle" id="filterToggleBtn" aria-expanded="false" aria-controls="filterPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span>Filter</span><span class="filter-badge" id="filterBadge" style="display:none;">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <select class="loc-filter" id="sortSelect">
+        <option value="default">Urutkan: Terbaru Diubah</option>
+        <option value="status_problem">Status: Bermasalah di Atas</option>
+        <option value="nama_asc">Nama Ruangan (A-Z)</option>
+        <option value="nama_desc">Nama Ruangan (Z-A)</option>
+        <option value="instalasi_desc">Tgl Instalasi (Terbaru)</option>
+        <option value="instalasi_asc">Tgl Instalasi (Terlama)</option>
+        <option value="kontrak_asc">Kontrak Akan Habis Duluan</option>
+      </select>
+    </div>
+    <div class="filter-panel" id="filterPanel" style="display:none;">
+      <select class="loc-filter" id="locFilter"><option value="ALL">Semua Lokasi</option></select>
+      <select class="loc-filter" id="odpFilter"><option value="ALL">Semua ODP</option></select>
+      <select class="loc-filter" id="paketFilter"><option value="ALL">Semua Jenis Paket</option></select>
+      <select class="loc-filter" id="bwFilter"><option value="ALL">Semua Bandwidth</option></select>
+      <select class="loc-filter" id="statusFilter" style="grid-column:1 / -1;">
+        <option value="ALL">Semua Status</option>
+        <option value="MASALAH">Bermasalah (Isolir, Ont Los, Dyingasp)</option>
+        <option value="BERULANG">Gangguan berulang (3x+ dalam 30 hari)</option>
+        <option value="AKTIF">Aktif</option>
+        <option value="NONAKTIF">Nonaktif</option>
+        <option value="ISOLIR">Isolir</option>
+        <option value="ONT LOS">Ont Los</option>
+        <option value="ONT DYINGASP">Ont Dyingasp</option>
+      </select>
+      <button type="button" class="filter-reset" id="filterResetBtn">Reset semua filter</button>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
 
     <div class="chip-row" id="toolsChips" style="margin-top:6px;">
       <button type="button" class="chip" id="groupLocChip">
@@ -928,6 +999,7 @@
     <h2 class="section-title" style="margin-top:2px;"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Tambah Data Baru</span></h2>
     <div class="form-card">
       <form id="addForm">
+        <div class="form-section">Identitas Pelanggan</div>
         <div class="field">
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>Prioritas</label>
           <select name="Prioritas" required>
@@ -955,6 +1027,7 @@
             </div>
           </div>
         </div>
+        <div class="form-section">Layanan &amp; Status</div>
         <div class="field-row">
           <div class="field">
             <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>Bandwidth</label>
@@ -975,6 +1048,7 @@
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Keterangan <span class="hint">opsional</span></label>
           <textarea name="Keterangan Nonaktif" placeholder="cth. Pelanggan menunggak, kabel putus di ODP, listrik padam, dll."></textarea>
         </div>
+        <div class="form-section">Lokasi &amp; Jaringan</div>
         <div class="field">
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Lokasi</label>
           <select name="Lokasi" id="lokasiSelect" required></select>
@@ -988,6 +1062,7 @@
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>Jenis Paket</label>
           <input type="text" name="Jenis Paket" placeholder="cth. INET ONLY">
         </div>
+        <div class="form-section">Kontrak</div>
         <div class="field-row">
           <div class="field">
             <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Tgl Instalasi <span class="hint">opsional</span></label>
@@ -998,6 +1073,7 @@
             <input type="date" name="Tanggal Berakhir Kontrak">
           </div>
         </div>
+        <div class="form-section">Teknisi &amp; WiFi</div>
         <div class="field">
           <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>PIC / Teknisi <span class="hint">opsional</span></label>
           <input type="text" name="PIC/Teknisi" placeholder="Nama teknisi" list="picDatalist">
@@ -1034,6 +1110,8 @@
       </button>
       <input type="file" id="importExcelInput" accept=".xlsx,.xls" style="display:none;">
     </div>
+    <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+    <button class="btn-secondary" id="importJsonBtn">Impor cadangan (JSON)</button>
     <button class="btn-secondary" id="exportBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="14" height="14" style="vertical-align:-2px; margin-right:2px;"><path d="M12 3v12m0 0l-4-4m4 4l4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round"/></svg>
       Ekspor cadangan (JSON)
@@ -1076,8 +1154,8 @@
   <div class="print-head">
     <img src="emblem_header.png" alt="Lambang Polda Sulawesi Barat">
     <div>
-      <h1>Data Inet — Polda Sulawesi Barat</h1>
-      <p>Laporan Data Jaringan HSI / Internet</p>
+      <h1 id="printKopTitle">Data Inet — Polda Sulawesi Barat</h1>
+      <p id="printKopSub">Laporan Data Jaringan HSI / Internet</p>
     </div>
   </div>
   <div class="print-meta">
@@ -1094,6 +1172,7 @@
     <tbody id="printTableBody"></tbody>
   </table>
   <div class="print-foot" id="printFoot"></div>
+  <div class="print-sign" id="printSign"></div>
 </div>
 
 <script src="embedded_data.js"></script>
@@ -1158,7 +1237,7 @@ function clearAuditLog(){
 }
 
 /* ---------------- RIWAYAT STATUS ---------------- */
-const APP_VERSION = '2.2';
+const APP_VERSION = '2.4';
 const STATUS_HIST_KEY = 'sj_status_history_v1';
 const STALE_DAYS_KEY = 'sj_stale_days_v1';
 const WA_NUM_KEY = 'sj_wa_number_v1';
@@ -1325,6 +1404,7 @@ function openRekap(){
     <div class="report-actions" style="margin-top:12px;">
       <button type="button" class="btn-wa" id="rekapWa">${ICON_SEND_ARROW} Kirim via WhatsApp</button>
       <button type="button" class="btn-secondary" id="rekapCopy">⧉ Salin Teks</button>
+      <button type="button" class="btn-secondary" id="rekapPrint">🖨 Cetak / Simpan PDF</button>
       <button type="button" class="btn-ghost" id="rekapClose">Tutup</button>
     </div>`;
   const refresh = ()=>{ document.getElementById('rekapText').value = buildRekapText(parseInt(document.getElementById('rekapDays').value,10)); };
@@ -1336,6 +1416,7 @@ function openRekap(){
     try{ await navigator.clipboard.writeText(document.getElementById('rekapText').value); showToast('Rekap disalin'); }
     catch(e){ showToast('Gagal menyalin, salin manual dari kotak teks'); }
   });
+  document.getElementById('rekapPrint').addEventListener('click', ()=>{ const d = parseInt(document.getElementById('rekapDays').value,10); closeModal(); setTimeout(()=>printRekap(d), 150); });
   document.getElementById('rekapClose').addEventListener('click', closeModal);
 }
 function openQuickStatus(id){
@@ -1575,6 +1656,16 @@ function matchStatusFilter(r, st){
   return v === st;
 }
 function statusLabel(v){ return ({'AKTIF':'Aktif','ISOLIR':'Isolir','NONAKTIF':'Nonaktif','ONT LOS':'Ont Los','ONT DYINGASP':'Ont Dyingasp','BARU':'Data baru'})[v] || v; }
+const STATUS_ICO_PATHS = {
+  'AKTIF': '<circle cx="12" cy="12" r="9"/><polyline points="8 12 11 15 16 9"/>',
+  'ISOLIR': '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+  'NONAKTIF': '<circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/>',
+  'ONT LOS': '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/><line x1="3" y1="3" x2="21" y2="21"/>',
+  'ONT DYINGASP': '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+};
+function statusIcon(v, size){
+  return `<span class="si"><svg width="${size||13}" height="${size||13}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${STATUS_ICO_PATHS[v]||''}</svg></span>`;
+}
 function statusBadge(r){
   const v = statusKontrakVal(r);
   const ico = {
@@ -1966,6 +2057,16 @@ function openSettings(){
     </div>
 
     <div class="settings-section">
+      <h3>Kop &amp; Tanda Tangan Laporan</h3>
+      <div style="font-size:11.5px; color:var(--ink-faint); margin-bottom:8px;">Dipakai pada hasil cetak / PDF. Kosongkan nama bila ingin diisi tangan.</div>
+      <input id="kopSatuan" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Satuan (mis. Polda Sulawesi Barat)" value="${esc(getKop().satuan)}">
+      <input id="kopUnit" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Sub-judul / unit (opsional)" value="${esc(getKop().unit)}">
+      <input id="kopKota" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Kota" value="${esc(getKop().kota)}">
+      <input id="kopJabatan" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Jabatan penandatangan" value="${esc(getKop().jabatan)}">
+      <input id="kopNama" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Nama penandatangan" value="${esc(getKop().nama)}">
+      <input id="kopPangkat" style="width:100%; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; color:var(--ink); font-size:13px; margin-bottom:6px;" placeholder="Pangkat / NRP" value="${esc(getKop().pangkat)}">
+    </div>
+    <div class="settings-section">
       <h3>Data & Riwayat</h3>
       <div class="pin-status-row">
         <span>Riwayat Aktivitas<small>${getAuditLog().length} aktivitas tercatat</small></span>
@@ -1998,6 +2099,19 @@ function openSettings(){
   document.getElementById('modalOverlay').classList.add('show');
   document.getElementById('closeModalBtn').addEventListener('click', closeModal);
   document.getElementById('openAuditLogBtn').addEventListener('click', openAuditLog);
+  document.querySelectorAll('#modalSheet .settings-section').forEach((sec,i)=>{
+    const h = sec.querySelector(':scope > h3');
+    if(!h) return;
+    sec.classList.add('collapsible');
+    if(i > 0) sec.classList.add('collapsed');
+    h.addEventListener('click', ()=>sec.classList.toggle('collapsed'));
+  });
+  ['Satuan','Unit','Kota','Jabatan','Nama','Pangkat'].forEach(n=>{
+    document.getElementById('kop'+n).addEventListener('change', ()=>{
+      const o = {}; ['satuan','unit','kota','jabatan','nama','pangkat'].forEach(k=>{ o[k] = document.getElementById('kop'+k[0].toUpperCase()+k.slice(1)).value.trim(); });
+      try{ localStorage.setItem(KOP_KEY, JSON.stringify(o)); showToast('Kop laporan disimpan'); }catch(e){}
+    });
+  });
   document.getElementById('waNumberInput').addEventListener('change', (e)=>{
     const d = e.target.value.replace(/\D/g,'');
     if(d){ localStorage.setItem(WA_NUM_KEY, d); } else { localStorage.removeItem(WA_NUM_KEY); }
@@ -2282,6 +2396,16 @@ function renderAlerts(){
   }
 
   stack.innerHTML = html;
+  const _cards = stack.querySelectorAll('.alert-card');
+  if(_cards.length > 2){
+    _cards.forEach((c,i)=>{ if(i >= 2) c.classList.add('alert-extra'); });
+    const mb = document.createElement('button');
+    mb.type = 'button'; mb.className = 'alert-more';
+    const lab = ()=>{ mb.textContent = stack.classList.contains('alerts-open') ? 'Sembunyikan' : `Lihat semua (${_cards.length} peringatan)`; };
+    lab();
+    mb.addEventListener('click', ()=>{ stack.classList.toggle('alerts-open'); lab(); });
+    stack.appendChild(mb);
+  }
 }
 
 /* ---------------- PERINGATAN: KONTRAK & DATA TIDAK LENGKAP (end) ---------------- */
@@ -2299,6 +2423,175 @@ function animateNumber(el, target){
     else el.textContent = target;
   }
   requestAnimationFrame(step);
+}
+
+
+/* ================= v2.4: BACKUP, FOTO, TREN, PERAWATAN, TELKOM ================= */
+const LASTBK_KEY = 'sj_last_backup_v1', BKSNOOZE_KEY = 'sj_backup_snooze_v1', BK_DAYS = 7;
+function exportJsonBackup(){
+  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'data_jaringan_polda_sulbar.json';
+  a.click(); URL.revokeObjectURL(url);
+  try{ localStorage.setItem(LASTBK_KEY, new Date().toISOString()); }catch(e){}
+  renderBackupBanner();
+}
+function lastBackupTs(){
+  const a = Date.parse(localStorage.getItem(LASTBK_KEY)||''), b = Date.parse(localStorage.getItem('sj_gdrive_last_backup')||'');
+  return Math.max(isNaN(a)?0:a, isNaN(b)?0:b);
+}
+function renderBackupBanner(){
+  const el = document.getElementById('backupBanner'); if(!el) return;
+  const last = lastBackupTs(), snooze = parseInt(localStorage.getItem(BKSNOOZE_KEY)||'0',10);
+  const days = last ? Math.floor((Date.now()-last)/86400000) : null;
+  if(!records.length || Date.now() < snooze || (days !== null && days < BK_DAYS)){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="banner-card"><div class="bc-txt"><b>Saatnya backup data</b>${days===null ? 'Data belum pernah dicadangkan.' : 'Backup terakhir ' + days + ' hari lalu.'} Data hanya tersimpan di perangkat ini.</div><button type="button" id="bkNow">Unduh</button><button type="button" class="ghost" id="bkLater">Nanti</button></div>`;
+  document.getElementById('bkNow').addEventListener('click', exportJsonBackup);
+  document.getElementById('bkLater').addEventListener('click', ()=>{ try{ localStorage.setItem(BKSNOOZE_KEY, String(Date.now()+86400000)); }catch(e){} renderBackupBanner(); });
+}
+function renderOnboard(){
+  const el = document.getElementById('onboardCard'); if(!el) return;
+  if(records.length){ el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="banner-card" style="flex-direction:column; align-items:stretch;"><div class="bc-txt"><b>Belum ada data</b>Impor file Excel data pelanggan, atau pulihkan dari backup (Pengaturan &rarr; Google Drive). Bisa juga tambah data satu per satu lewat tab Tambah.</div><div style="display:flex; gap:8px;"><button type="button" id="onboardImport" style="flex:1;">Impor Excel</button><button type="button" class="ghost" id="onboardJson" style="flex:1;">Impor JSON</button></div></div>`;
+  document.getElementById('onboardImport').addEventListener('click', ()=>document.getElementById('importExcelInput').click());
+  document.getElementById('onboardJson').addEventListener('click', ()=>document.getElementById('importJsonInput').click());
+}
+
+/* ---- Foto bukti (IndexedDB) ---- */
+let _pdb = null;
+function photoDb(){
+  if(_pdb) return _pdb;
+  _pdb = new Promise((res, rej)=>{
+    const q = indexedDB.open('sj_photos_v1', 1);
+    q.onupgradeneeded = ()=>{ const st = q.result.createObjectStore('photos', { keyPath:'id' }); st.createIndex('rid', 'rid'); };
+    q.onsuccess = ()=>res(q.result); q.onerror = ()=>rej(q.error);
+  });
+  return _pdb;
+}
+function photoTx(mode, fn){ return photoDb().then(db=>new Promise((res, rej)=>{ const tx = db.transaction('photos', mode); const out = fn(tx.objectStore('photos')); tx.oncomplete = ()=>res(out && out.result !== undefined ? out.result : undefined); tx.onerror = ()=>rej(tx.error); })); }
+function photoList(rid){ return photoDb().then(db=>new Promise((res, rej)=>{ const q = db.transaction('photos').objectStore('photos').index('rid').getAll(rid); q.onsuccess = ()=>res((q.result||[]).sort((a,b)=>b.ts.localeCompare(a.ts))); q.onerror = ()=>rej(q.error); })); }
+function photoDel(id){ return photoTx('readwrite', st=>st.delete(id)); }
+function compressImage(file, max){
+  return new Promise((res, rej)=>{
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = ()=>{
+      const k = Math.min(1, max / Math.max(im.width, im.height));
+      const c = document.createElement('canvas'); c.width = Math.round(im.width*k); c.height = Math.round(im.height*k);
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.65));
+    };
+    im.onerror = ()=>{ URL.revokeObjectURL(url); rej(new Error('Gambar tidak bisa dibaca')); };
+    im.src = url;
+  });
+}
+async function photoAdd(rid, file){
+  const data = await compressImage(file, 1000);
+  const rec = { id: 'ph_' + Date.now() + '_' + Math.random().toString(36).slice(2,6), rid, ts: new Date().toISOString(), data };
+  await photoTx('readwrite', st=>st.put(rec));
+  return rec;
+}
+function viewPhoto(p, after){
+  const v = document.createElement('div'); v.className = 'photo-view';
+  v.innerHTML = `<img src="${p.data}" alt="Foto bukti"><div style="color:#ccc; font-size:12px;">${new Date(p.ts).toLocaleString('id-ID')}</div><div class="pv-btns"><button type="button" id="pvDel" style="background:#F87171;">Hapus</button><button type="button" id="pvClose">Tutup</button></div>`;
+  document.body.appendChild(v);
+  v.querySelector('#pvClose').addEventListener('click', ()=>v.remove());
+  v.querySelector('#pvDel').addEventListener('click', async ()=>{ if(!confirm('Hapus foto ini?')) return; await photoDel(p.id); v.remove(); if(after) after(); });
+}
+async function initPhotoSection(rid){
+  const box = document.getElementById('photoBox'); if(!box) return;
+  const input = document.getElementById('photoInput');
+  const draw = async ()=>{
+    let list = []; try{ list = await photoList(rid); }catch(e){ box.innerHTML = '<div class="edit-hint" style="margin:0;">Penyimpanan foto tidak tersedia di browser ini.</div>'; return; }
+    document.getElementById('photoCount').textContent = list.length;
+    box.innerHTML = list.length ? `<div class="photo-grid">${list.map((p,i)=>`<img data-i="${i}" src="${p.data}" alt="Foto">`).join('')}</div>` : '<div class="edit-hint" style="margin:0;">Belum ada foto.</div>';
+    box.querySelectorAll('img').forEach(im=>im.addEventListener('click', ()=>viewPhoto(list[+im.dataset.i], draw)));
+  };
+  document.getElementById('photoAddBtn').addEventListener('click', ()=>input.click());
+  input.addEventListener('change', async ()=>{
+    const files = [...input.files]; input.value = '';
+    if(!files.length) return;
+    showToast('Menyimpan foto...');
+    try{ for(const f of files) await photoAdd(rid, f); showToast('Foto tersimpan'); logActivity('Tambah Foto Bukti', rid); }catch(e){ showToast('Gagal menyimpan foto'); }
+    draw();
+  });
+  draw();
+}
+
+/* ---- Tanya Telkom ---- */
+function askTelkomText(r){
+  const st = statusKontrakVal(r), d = statusDays(r);
+  const inc = getIncidentsFor(r._id)[0];
+  return ['Yth. Tim Telkom Mamuju,', 'Mohon bantuan pengecekan layanan berikut:', '',
+    'Nama titik: ' + (r['Nama Ruangan']||'-'), 'Customer ID: ' + (r['Customer ID']||'-'), 'Serial Number: ' + (r['Serial Number']||'-'),
+    'Lokasi: ' + (r['Lokasi']||'-'), 'ODP: ' + (r['ODP']||'-'), 'Paket: ' + (r['Jenis Paket']||'-') + ' ' + (r['Bandwidth']||''),
+    'Status: ' + statusLabel(st) + (isMasalah(st) && d !== null ? ' (sudah ' + fmtDurasi(d) + ')' : ''),
+    (r['Keterangan Nonaktif'] ? 'Keterangan: ' + r['Keterangan Nonaktif'] : (inc ? 'Keluhan terakhir: ' + inc.keluhan : '')), '',
+    'Terima kasih.', '— EOS Polda Sulbar'].filter((x,i,a)=>x !== '' || (a[i-1] !== '')).join('\n');
+}
+
+/* ---- Tren gangguan ---- */
+function renderTrend(){
+  const el = document.getElementById('trendCard'); if(!el) return;
+  const h = loadStatusHist(), ev = [];
+  Object.values(h).forEach(arr=>arr.forEach(e=>{ if(isMasalah(e.to) && !isMasalah(e.from)) ev.push(e); }));
+  if(!ev.length){ el.innerHTML = '<div class="edit-hint" style="margin:0;">Belum ada gangguan tercatat. Grafik muncul setelah ada perubahan status ke Isolir / Ont Los / Ont Dyingasp.</div>'; return; }
+  const wkStart = t=>{ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d.getTime(); };
+  const thisWk = wkStart(Date.now()), W = 8, buckets = [];
+  for(let i=W-1;i>=0;i--) buckets.push({ t: thisWk - i*7*86400000, n: 0 });
+  ev.forEach(e=>{ const b = buckets.find(x=>x.t === wkStart(e.ts)); if(b) b.n++; });
+  const mx = Math.max(1, ...buckets.map(b=>b.n));
+  const locs = {}; const lim = Date.now() - 90*86400000;
+  ev.forEach(e=>{ if(Date.parse(e.ts) >= lim && e.loc) locs[e.loc] = (locs[e.loc]||0) + 1; });
+  const top = Object.entries(locs).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  el.innerHTML = `<div style="font-size:12px; color:var(--ink-faint);">Gangguan baru per minggu (8 minggu terakhir)</div>
+    <div class="trend-bars">${buckets.map(b=>`<div class="tb"><span>${b.n||''}</span><i style="height:${Math.round(b.n/mx*70)}px"></i>${new Date(b.t).toLocaleDateString('id-ID',{day:'2-digit',month:'short'})}</div>`).join('')}</div>
+    ${top.length ? `<div style="font-size:12px; color:var(--ink-faint); margin:14px 0 6px;">Lokasi paling sering terganggu (90 hari)</div>` + top.map(([l,n])=>`<div style="display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0;"><span>${esc(l)}</span><b>${n}x</b></div>`).join('') : ''}`;
+}
+
+/* ---- Jadwal perawatan ---- */
+const MAINT_KEY = 'sj_maint_v1';
+function loadMaint(){ try{ return JSON.parse(localStorage.getItem(MAINT_KEY)||'[]') || []; }catch(e){ return []; } }
+function saveMaint(a){ try{ localStorage.setItem(MAINT_KEY, JSON.stringify(a)); }catch(e){} }
+function addDaysISO(iso, n){ const d = new Date(iso + 'T00:00:00'); d.setDate(d.getDate()+n); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function todayISO(){ const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function renderMaint(){
+  const el = document.getElementById('maintCard'); if(!el) return;
+  const list = loadMaint().sort((a,b)=>a.date.localeCompare(b.date)), today = todayISO();
+  const row = m=>{
+    const diff = Math.round((new Date(m.date+'T00:00:00') - new Date(today+'T00:00:00'))/86400000);
+    const cls = diff < 0 ? 'late' : diff <= 3 ? 'soon' : '';
+    const txt = diff < 0 ? `Terlambat ${-diff} hari` : diff === 0 ? 'Hari ini' : `${diff} hari lagi`;
+    return `<div class="maint-item ${cls}"><div class="mi-t"><b>${esc(m.title)}</b><small>${esc(m.loc||'Semua lokasi')}${m.every ? ' · tiap ' + m.every + ' hari' : ''}</small><small class="mi-d">${new Date(m.date+'T00:00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})} · ${txt}</small></div><button type="button" data-done="${m.id}">Selesai</button><button type="button" data-del="${m.id}" aria-label="Hapus">×</button></div>`;
+  };
+  el.innerHTML = (list.length ? list.map(row).join('') : '<div class="edit-hint" style="margin:0 0 10px;">Belum ada jadwal. Contoh: cek ODP, bersihkan kabel, cek UPS.</div>') + '<button type="button" class="btn-secondary" id="maintAddBtn" style="margin-top:10px;">+ Tambah Jadwal</button>';
+  el.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click', ()=>{
+    const a = loadMaint(), m = a.find(x=>x.id === b.dataset.done); if(!m) return;
+    if(m.every){ m.date = addDaysISO(todayISO(), m.every); saveMaint(a); showToast('Selesai, jadwal berikut ' + m.date); }
+    else { saveMaint(a.filter(x=>x !== m)); showToast('Selesai'); }
+    logActivity('Perawatan selesai', m.title); renderMaint();
+  }));
+  el.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', ()=>{ if(confirm('Hapus jadwal ini?')){ saveMaint(loadMaint().filter(x=>x.id !== b.dataset.del)); renderMaint(); } }));
+  document.getElementById('maintAddBtn').addEventListener('click', openMaintForm);
+}
+function openMaintForm(){
+  const locs = [...new Set(records.map(r=>r['Lokasi']).filter(Boolean))].sort();
+  const sheet = document.getElementById('modalSheet');
+  sheet.innerHTML = `<div class="modal-handle"></div><div class="modal-title">Tambah Jadwal Perawatan</div>
+    <form id="maintForm">
+      <div class="field"><label>Kegiatan</label><input type="text" name="title" required placeholder="cth. Cek ODP & kabel"></div>
+      <div class="field"><label>Lokasi <span class="hint">opsional</span></label><select name="loc"><option value="">Semua lokasi</option>${locs.map(l=>`<option>${esc(l)}</option>`).join('')}</select></div>
+      <div class="field"><label>Tanggal</label><input type="date" name="date" required value="${todayISO()}"></div>
+      <div class="field"><label>Ulangi</label><select name="every"><option value="0">Tidak berulang</option><option value="7">Tiap 7 hari</option><option value="14">Tiap 14 hari</option><option value="30">Tiap 30 hari</option><option value="90">Tiap 90 hari</option></select></div>
+      <button type="submit" class="btn-primary">Simpan</button><button type="button" class="btn-ghost" id="maintCancel">Batal</button>
+    </form>`;
+  document.getElementById('modalOverlay').classList.add('show');
+  document.getElementById('maintCancel').addEventListener('click', closeModal);
+  document.getElementById('maintForm').addEventListener('submit', e=>{
+    e.preventDefault(); const fd = new FormData(e.target), a = loadMaint();
+    a.push({ id:'m_' + Date.now(), title:String(fd.get('title')).trim(), loc:fd.get('loc'), date:fd.get('date'), every:parseInt(fd.get('every'),10)||0 });
+    saveMaint(a); closeModal(); renderMaint(); showToast('Jadwal tersimpan');
+  });
 }
 
 function renderDashboard(){
@@ -2360,13 +2653,17 @@ function renderDashboard(){
   document.getElementById('statusBars').innerHTML = ['AKTIF','ISOLIR','ONT LOS','ONT DYINGASP','NONAKTIF'].map(k=>{
     const v = stCnt[k]||0;
     return `<div class="bar-row status-bar-row" onclick="jumpFromHeaderStat('${k}')">
-      <div class="bar-label"><span class="status-dot" style="background:${stColors[k]};"></span>${statusLabel(k)}</div>
+      <div class="bar-label"><span style="color:${stColors[k]};">${statusIcon(k,13)}</span>${statusLabel(k)}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${(v/stTotal*100).toFixed(0)}%; background:${stColors[k]};"></div></div>
       <div class="bar-val">${v} <small style="color:var(--ink-faint);">(${Math.round(v/stTotal*100)}%)</small></div>
     </div>`;
   }).join('');
 
   renderPenanganan();
+  renderTrend();
+  renderMaint();
+  renderBackupBanner();
+  renderOnboard();
 
   const bwMap = {};
   records.forEach(r=>{ const b = r['Bandwidth']||'Tidak diketahui'; bwMap[b]=(bwMap[b]||0)+1; });
@@ -2451,7 +2748,14 @@ const TILE_SOURCES = {
 };
 function renderLocMap(){
   const el = document.getElementById('locMap');
-  if(!el || typeof L === 'undefined') return;
+  if(!el) return;
+  if(typeof L === 'undefined'){ el.innerHTML = '<div class="map-offline">Peta memerlukan koneksi internet. Daftar lokasi tetap bisa dilihat di bawah.</div>'; return; }
+  const lg = document.getElementById('mapLegend');
+  if(lg && !lg.dataset.ready){
+    lg.dataset.ready = '1';
+    lg.innerHTML = [['AKTIF','#22D3EE','Normal'],['ISOLIR','#FBBF24','Isolir'],['ONT LOS','#FB923C','Ont Los'],['ONT DYINGASP','#C084FC','Ont Dyingasp'],['NONAKTIF','#F87171','Nonaktif']]
+      .map(([k,c,t])=>`<span style="color:${c};">${statusIcon(k,12)}<em style="font-style:normal; color:var(--ink-faint); margin-left:4px;">${t}</em></span>`).join('');
+  }
 
   const filterFn = mapStatusFilter === 'ALL' ? ()=>true
     : r => normalizeStatus(r['Status Kontrak']) === mapStatusFilter;
@@ -2672,6 +2976,12 @@ function populatePicDatalist(){
   const uniq = [...new Set(records.map(r=>r['PIC/Teknisi']).filter(Boolean))].sort();
   dl.innerHTML = uniq.map(p=>`<option value="${esc(p)}">`).join('');
 }
+function populateSearchSuggest(){
+  const dl = document.getElementById('searchSuggest');
+  if(!dl) return;
+  const uniq = [...new Set(records.flatMap(r=>[r['Nama Ruangan'], r['Lokasi']]).filter(Boolean))].sort();
+  dl.innerHTML = uniq.map(v=>`<option value="${esc(v)}">`).join('');
+}
 function populateOdpDatalist(){
   const dl = document.getElementById('odpDatalist');
   if(!dl) return;
@@ -2860,6 +3170,8 @@ function renderData(){
   document.getElementById('bwFilter').value = state.bw;
   document.getElementById('statusFilter').value = state.status;
   document.getElementById('sortSelect').value = state.sortBy || 'default';
+  renderActiveFilters();
+  populateSearchSuggest();
   const list = sortRecords(filteredRecords());
   document.getElementById('resultCount').textContent = `${list.length} hasil dari ${records.length} data`;
   const banner = document.getElementById('expiryFilterBanner');
@@ -2880,7 +3192,7 @@ function renderData(){
 }
 function recordCardHtml(r){
   return `
-    <div class="rec-card ${bulkMode ? 'bulk-mode' : ''}" style="--acc:${prioColor(r['Prioritas'])}" ${bulkMode ? `onclick="toggleBulkSelect('${r._id}')"` : ''}>
+    <div class="rec-card ${bulkMode ? 'bulk-mode' : ''}" data-id="${r._id}" style="--acc:${prioColor(r['Prioritas'])}" ${bulkMode ? `onclick="toggleBulkSelect('${r._id}')"` : ''}>
       ${bulkMode ? `<div class="rec-select-check ${bulkSelected.has(r._id) ? 'checked' : ''}">${bulkSelected.has(r._id) ? '✓' : ''}</div>` : ''}
       <div class="rec-top">
         <div class="rec-name copyable" onclick="copyField('${escJsAttr(r['Nama Ruangan'])}','Nama Ruangan')">${highlightMatch(r['Nama Ruangan']||'(tanpa nama)', state.search)}</div>
@@ -2946,8 +3258,12 @@ function renderRecordList(list){
   if(list.length === 0){
     container.innerHTML = `<div class="empty-state">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <div>Tidak ada data yang cocok.</div>
+      <div style="font-weight:700; color:var(--ink);">Tidak ada data yang cocok</div>
+      <div style="margin:4px 0 14px; font-size:12.5px;">${state.search ? `Kata kunci "${esc(state.search)}" tidak ditemukan` + (activeFilterList().length ? ' dengan filter yang aktif.' : '.') : 'Tidak ada data dengan filter yang dipilih.'}<br>Coba kata kunci lain atau hapus filter.</div>
+      <button type="button" class="btn-secondary" id="emptyResetBtn" style="max-width:260px; margin:0 auto;">Hapus pencarian &amp; filter</button>
     </div>`;
+    const er = document.getElementById('emptyResetBtn');
+    if(er) er.addEventListener('click', ()=>resetAllFilters(true));
     return;
   }
   if(state.groupByLocation){
@@ -3152,6 +3468,15 @@ function openDetail(id){
       <button type="button" class="btn-ghost" id="closeModalBtn">Tutup</button>
     </form>
 
+    <button type="button" class="btn-secondary" id="askTelkomBtn" style="margin-top:14px; border-color:#25D366; color:#25D366;">${ICON_SEND_ARROW} Tanya Telkom via WhatsApp</button>
+
+    <div class="settings-section" style="margin-top:22px;">
+      <h3>Foto Bukti (<span id="photoCount">0</span>)</h3>
+      <div id="photoBox"></div>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" multiple style="display:none;">
+      <button type="button" class="btn-secondary" id="photoAddBtn" style="margin-top:8px;">+ Ambil / Pilih Foto</button>
+    </div>
+
     <div class="settings-section" style="margin-top:22px;">
       <h3>Riwayat Status (${getStatusHist(r._id).length})</h3>
       ${getStatusHist(r._id).length === 0
@@ -3178,6 +3503,8 @@ function openDetail(id){
   `;
   document.getElementById('modalOverlay').classList.add('show');
   document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('askTelkomBtn').addEventListener('click', ()=>window.open(waUrlDefault(askTelkomText(r)), '_blank'));
+  initPhotoSection(r._id);
   const editStatusSelect = document.querySelector('#editForm select[name="Status Kontrak"]');
   if(editStatusSelect){
     editStatusSelect.addEventListener('change', e=>{
@@ -3683,6 +4010,7 @@ function showReportResult(data){
 }
 
 function doPrintReport(data, text){
+  applyPrintKop();
   document.getElementById('printSubtitle').textContent = 'Laporan Gangguan Jaringan';
   document.getElementById('printDate').textContent = 'Dicetak: ' + new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'long', year:'numeric'});
   const rows = [
@@ -3707,6 +4035,7 @@ async function downloadReportAsPdf(data){
   }
   showToast('Menyiapkan PDF...');
   const printArea = document.getElementById('printArea');
+  applyPrintKop();
   document.getElementById('printSubtitle').textContent = 'Laporan Gangguan Jaringan';
   document.getElementById('printDate').textContent = 'Dicetak: ' + new Date().toLocaleDateString('id-ID', {day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit'});
   const rows = [
@@ -3821,13 +4150,21 @@ document.getElementById('addForm').addEventListener('submit', e=>{
   renderDashboard();
 });
 
-document.getElementById('exportBtn').addEventListener('click', ()=>{
-  const blob = new Blob([JSON.stringify(records, null, 2)], {type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'data_jaringan_polda_sulbar.json';
-  a.click();
-  URL.revokeObjectURL(url);
+document.getElementById('exportBtn').addEventListener('click', exportJsonBackup);
+document.getElementById('importJsonBtn').addEventListener('click', ()=>document.getElementById('importJsonInput').click());
+document.getElementById('importJsonInput').addEventListener('change', e=>{
+  const file = e.target.files[0]; e.target.value = '';
+  if(!file) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    let arr; try{ arr = JSON.parse(rd.result); }catch(err){ showToast('File JSON tidak valid'); return; }
+    if(!Array.isArray(arr) || !arr.length || typeof arr[0] !== 'object'){ showToast('Format cadangan tidak dikenali'); return; }
+    if(records.length && !confirm(`Memulihkan ${arr.length} data akan MENIMPA ${records.length} data yang ada di perangkat ini. Lanjutkan?`)) return;
+    records = arr.map((r,i)=>({ ...r, _id: r._id || ('json_'+Date.now()+'_'+i) }));
+    saveRecords(); logActivity('Impor JSON', `${records.length} data`);
+    renderDashboard(); renderData(); showToast(`${records.length} data dipulihkan`);
+  };
+  rd.readAsText(file);
 });
 
 /* ---------------- BACKUP KE GOOGLE DRIVE ---------------- */
@@ -4065,7 +4402,39 @@ setTimeout(()=>checkContractNotifications(false), 4000);
 /* ---------------- PRINT REPORT ---------------- */
 const PRINT_FIELDS = ['Prioritas','Nama Ruangan','Customer ID','Serial Number','Bandwidth','Status Kontrak','Keterangan Nonaktif','Lokasi','ODP','Jenis Paket','Tanggal Instalasi','Tanggal Berakhir Kontrak','PIC/Teknisi','Nama Jaringan','Password WiFi'];
 
+
+/* ---------------- KOP SURAT & TANDA TANGAN ---------------- */
+const KOP_KEY = 'sj_kop_v1';
+function getKop(){
+  let k = {}; try{ k = JSON.parse(localStorage.getItem(KOP_KEY) || '{}') || {}; }catch(e){}
+  return { satuan:k.satuan || 'Polda Sulawesi Barat', unit:k.unit || '', kota:k.kota || 'Mamuju', jabatan:k.jabatan || '', nama:k.nama || '', pangkat:k.pangkat || '' };
+}
+function applyPrintKop(){
+  const k = getKop();
+  const t = document.getElementById('printKopTitle'), p = document.getElementById('printKopSub'), sg = document.getElementById('printSign');
+  if(t) t.textContent = 'Data Inet — ' + k.satuan;
+  if(p) p.textContent = k.unit ? k.unit : 'Laporan Data Jaringan HSI / Internet';
+  if(sg){
+    const tgl = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+    sg.innerHTML = `<div>${esc(k.kota)}, ${tgl}<br>${esc(k.jabatan || 'Yang membuat laporan')}<div class="ttd"></div>` +
+      (k.nama ? `<b>${esc(k.nama)}</b>${k.pangkat ? '<br>' + esc(k.pangkat) : ''}` : '(................................)') + '</div>';
+  }
+}
+function printRekap(days){
+  const area = document.getElementById('printArea');
+  const orig = area.innerHTML;
+  applyPrintKop();
+  const head = area.querySelector('.print-head').outerHTML;
+  const sign = document.getElementById('printSign').outerHTML;
+  const period = days === 1 ? 'Hari ini' : days + ' hari terakhir';
+  area.innerHTML = head + `<div class="print-meta"><span>Rekap Gangguan — ${period}</span><span>Dicetak: ${new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'})}</span></div><div class="print-rekap">${esc(buildRekapText(days))}</div>` + sign;
+  const st = document.createElement('style'); st.textContent = '@page{ size:A4 portrait; margin:14mm; }'; document.head.appendChild(st);
+  const restore = ()=>{ area.innerHTML = orig; st.remove(); window.removeEventListener('afterprint', restore); };
+  window.addEventListener('afterprint', restore);
+  window.print();
+}
 function buildPrintTable(list, subtitle, includePass){
+  applyPrintKop();
   const _pc = {}; list.forEach(r=>{ const v = statusKontrakVal(r); _pc[v] = (_pc[v]||0)+1; });
   const _ps = ['AKTIF','ISOLIR','ONT LOS','ONT DYINGASP','NONAKTIF'].filter(k=>_pc[k]).map(k=>`${statusLabel(k)} ${_pc[k]}`).join(' · ');
   document.getElementById('printSubtitle').textContent = subtitle + ` (${list.length} data)` + (_ps ? ' — ' + _ps : '');
@@ -4261,6 +4630,7 @@ document.getElementById('importExcelBtn').addEventListener('click', ()=>{
 document.getElementById('importExcelInput').addEventListener('change', e=>{
   const file = e.target.files[0];
   if(!file) return;
+  showToast('Membaca file Excel...', 4000);
   const reader = new FileReader();
   reader.onload = evt=>{
     try{
@@ -4279,12 +4649,95 @@ document.getElementById('importExcelInput').addEventListener('change', e=>{
 });
 
 /* ---------------- TOAST ---------------- */
-function showToast(msg){
+function showToast(msg, ms){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 1800);
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>t.classList.remove('show'), ms || 1800);
 }
+
+/* ---------------- FILTER: panel lipat + chip aktif ---------------- */
+function resetAllFilters(alsoSearch){
+  state.loc = 'ALL'; state.odp = 'ALL'; state.paket = 'ALL'; state.bw = 'ALL'; state.status = 'ALL'; state.expiry = 'ALL';
+  if(alsoSearch){ state.search = ''; const si = document.getElementById('searchInput'); if(si) si.value = ''; }
+  renderData();
+}
+function activeFilterList(){
+  const L = [];
+  if(state.loc !== 'ALL') L.push(['loc', 'Lokasi: ' + state.loc]);
+  if(state.odp !== 'ALL') L.push(['odp', 'ODP: ' + state.odp]);
+  if(state.paket !== 'ALL') L.push(['paket', 'Paket: ' + state.paket]);
+  if(state.bw !== 'ALL') L.push(['bw', 'Bandwidth: ' + state.bw]);
+  if(state.status !== 'ALL'){
+    const nm = { MASALAH:'Bermasalah', BERULANG:'Gangguan berulang' }[state.status] || statusLabel(state.status);
+    L.push(['status', 'Status: ' + nm]);
+  }
+  if(state.expiry !== 'ALL') L.push(['expiry', state.expiry === 'OVERDUE' ? 'Kontrak lewat tempo' : 'Kontrak habis ≤30 hari']);
+  return L;
+}
+function renderActiveFilters(){
+  const box = document.getElementById('activeFilters');
+  const badge = document.getElementById('filterBadge');
+  if(!box || !badge) return;
+  const L = activeFilterList();
+  badge.style.display = L.length ? 'inline-flex' : 'none';
+  badge.textContent = L.length;
+  box.innerHTML = L.map(([k,t])=>`<button type="button" class="af-chip" data-k="${k}">${esc(t)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button>`).join('');
+  box.querySelectorAll('.af-chip').forEach(b=>b.addEventListener('click', ()=>{ state[b.dataset.k] = 'ALL'; renderData(); }));
+}
+document.getElementById('filterToggleBtn').addEventListener('click', ()=>{
+  const p = document.getElementById('filterPanel');
+  const open = p.style.display === 'none';
+  p.style.display = open ? 'grid' : 'none';
+  document.getElementById('filterToggleBtn').setAttribute('aria-expanded', String(open));
+});
+document.getElementById('filterResetBtn').addEventListener('click', ()=>resetAllFilters(false));
+
+/* ---------------- GESER KARTU: kanan = ubah status, kiri = lapor ---------------- */
+(function initSwipe(){
+  const list = document.getElementById('recordList');
+  if(!list) return;
+  let sx = 0, sy = 0, card = null, dx = 0, locked = null, id = null;
+  list.addEventListener('touchstart', e=>{
+    if(bulkMode) return;
+    const c = e.target.closest('.rec-card');
+    if(!c || !c.dataset.id) return;
+    card = c; id = c.dataset.id; sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; locked = null;
+  }, { passive:true });
+  list.addEventListener('touchmove', e=>{
+    if(!card) return;
+    const t = e.touches[0], mx = t.clientX - sx, my = t.clientY - sy;
+    if(locked === null){
+      if(Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my) * 1.5) locked = 'h';
+      else if(Math.abs(my) > 12){ card = null; return; }
+      else return;
+    }
+    dx = Math.max(-120, Math.min(120, mx));
+    card.style.transition = 'none';
+    card.style.transform = `translateX(${dx}px)`;
+    card.classList.toggle('swipe-r', dx >= 80);
+    card.classList.toggle('swipe-l', dx <= -80);
+  }, { passive:true });
+  const finish = (act)=>{
+    if(!card) return;
+    const c = card, d = dx, i = id;
+    card = null; dx = 0;
+    c.style.transition = 'transform .2s'; c.style.transform = '';
+    c.classList.remove('swipe-r','swipe-l');
+    if(act && locked === 'h'){ if(d >= 80) openQuickStatus(i); else if(d <= -80) openReportForm(i); }
+    locked = null;
+  };
+  list.addEventListener('touchend', ()=>finish(true));
+  list.addEventListener('touchcancel', ()=>finish(false));
+  try{
+    if('ontouchstart' in window && !localStorage.getItem('sj_swipe_tip_v1')){
+      localStorage.setItem('sj_swipe_tip_v1', '1');
+      setTimeout(()=>showToast('Tips: geser kartu ke kanan untuk ubah status, ke kiri untuk lapor', 4500), 2500);
+    }
+  }catch(e){}
+})();
+
 
 /* ---------------- PWA INSTALL ---------------- */
 let deferredPrompt;
