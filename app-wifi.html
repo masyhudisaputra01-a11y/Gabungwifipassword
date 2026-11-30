@@ -378,6 +378,33 @@ nav.tabbar button.active svg{color:#22D3EE;filter:drop-shadow(0 0 7px rgba(34,21
 }
 @media(prefers-reduced-motion:reduce){.header-net circle.pulse{animation:none}}
 
+
+/* ===== PREMIUM NEON ICON SYSTEM ===== */
+:root{--icon-cyan:#22D3EE;--icon-blue:#38BDF8;--icon-green:#34D399;--icon-glow:rgba(34,211,238,.28)}
+svg[viewBox="0 0 24 24"]{shape-rendering:geometricPrecision;stroke-linecap:round;stroke-linejoin:round;transition:color .22s ease,filter .22s ease,transform .22s ease}
+button svg, .section-title svg, .ti svg, label svg, .search-icon, .status-badge svg, .rec-meta svg, .action-btn svg, nav.tabbar svg, .tab-btn svg, .hub-icon-btn svg, #switcher svg, .r-quick-actions svg, .r-stat svg, .r-card svg, .r-hero svg, .empty-state svg, .fab svg{
+  filter:drop-shadow(0 0 4px rgba(34,211,238,.20));
+}
+button:hover svg,.hub-icon-btn:hover svg,.tab-btn:active svg{filter:drop-shadow(0 0 8px rgba(34,211,238,.58));transform:translateY(-1px)}
+.section-title .ti{display:inline-flex;align-items:center;gap:9px}
+.section-title .ti svg{width:21px;height:21px;padding:4px;box-sizing:content-box;border-radius:9px;color:#67E8F9;background:linear-gradient(145deg,rgba(8,145,178,.22),rgba(14,165,233,.07));border:1px solid rgba(34,211,238,.20)}
+.hstat svg,.r-stat svg{color:#67E8F9}
+.hstat:nth-child(2) svg,.status-badge svg{color:#34D399}
+.hstat:nth-child(3) svg{color:#FBBF24}
+.action-btn svg{color:#67E8F9;filter:drop-shadow(0 0 6px rgba(34,211,238,.35))}
+nav.tabbar button svg,.tab-btn svg{width:22px;height:22px;stroke-width:1.9}
+nav.tabbar button.active svg,.tab-btn.active svg{color:#22D3EE;filter:drop-shadow(0 0 8px rgba(34,211,238,.65))}
+.search-icon{color:#67E8F9}
+.status-badge svg{filter:drop-shadow(0 0 5px rgba(52,211,153,.45))}
+.rec-card .rec-meta svg{color:#67E8F9}
+#switcher button svg{width:20px;height:20px;color:#7DD3FC}
+#switcher button.active svg{color:#04202B;filter:none}
+.hub-icon-btn svg{color:#67E8F9}
+.r-quick-actions svg{color:#22D3EE;filter:drop-shadow(0 0 7px rgba(34,211,238,.45))}
+.fab svg{filter:drop-shadow(0 0 7px rgba(34,211,238,.55))}
+@media(prefers-reduced-motion:reduce){svg{transition:none!important}button:hover svg{transform:none}}
+/* ===== END PREMIUM NEON ICON SYSTEM ===== */
+
 </style>
 </head>
 <body>
