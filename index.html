@@ -353,6 +353,18 @@ body{background:radial-gradient(ellipse at 50% -20%,rgba(34,211,238,.075),transp
 @media(max-width:480px){#hubBrand span{display:none}#hubBar{gap:7px}#switcher button{font-size:10.5px;padding:9px 3px}#switcher button svg{width:13px;height:13px}.hub-icon-btn{width:34px;height:34px}.r-stat{padding:10px 8px}.r-stat b{font-size:21px}.hub-live-clock .time{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+/* ===== HUB RESPONSIVE POLISH ===== */
+#hubBar{background:linear-gradient(125deg,#102B49 0%,#08182B 65%,#06111F 100%);border-bottom-color:rgba(34,211,238,.55)}
+#switcher button.active{background:linear-gradient(135deg,#67E8F9,#06B6D4);color:#06202b;box-shadow:0 5px 18px rgba(6,182,212,.22)}
+#frames > .pane{background:radial-gradient(ellipse at 50% 0%,rgba(14,165,233,.055),transparent 48%),var(--paper)}
+.r-card,.r-donut-card,.r-progress-card,.r-bd-pill{background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 86%,#123453));border-color:var(--line)}
+.r-card{padding:16px;border-radius:18px}
+.r-stat{background:rgba(255,255,255,.075);border-color:rgba(125,211,252,.18);border-radius:16px}
+.r-hero{border-color:rgba(34,211,238,.38)}
+@media(min-width:900px){#paneRingkasan{max-width:1120px;padding:26px 30px 48px}.r-cards{grid-template-columns:repeat(3,minmax(0,1fr))}.r-hero{padding:30px}.r-quick-actions{max-width:100%}.r-qa-btn{min-height:76px}}
+@media(max-width:480px){#hubBar{padding-left:9px;padding-right:9px}.r-hero{padding:17px}.r-stats{gap:7px}.r-stat{padding:10px 8px}.r-stat span{font-size:9.5px}}
+
 </style>
 </head>
 <body>
