@@ -842,6 +842,66 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+
+/* ===== FINAL MOBILE DASHBOARD FINISH ===== */
+:root{
+  --gold:#22D3EE;--gold-deep:#0891B2;--gold-soft:#99F6E4;
+  --ok:#34D399;--danger:#FB7185;--warn:#FBBF24;
+}
+html[data-theme="dark"] body{background:radial-gradient(ellipse at 88% 8%,rgba(20,184,166,.10),transparent 34%),radial-gradient(ellipse at 10% 0%,rgba(14,165,233,.12),transparent 42%),#070B12}
+header.app-header{isolation:isolate}
+header.app-header:before{z-index:-1;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 70%)}
+.header-row{gap:13px}
+.emblem{width:46px;height:46px}
+.htitle h1{font-size:clamp(18px,4.4vw,22px);line-height:1.16}
+.htitle p{font-size:10px;line-height:1.4}
+.header-stats{gap:8px}
+.hstat{min-width:0;background:linear-gradient(150deg,rgba(255,255,255,.095),rgba(255,255,255,.025));border:1px solid rgba(148,210,235,.22);border-radius:16px;padding:11px 5px;box-shadow:inset 0 1px rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.16)}
+.hstat:nth-child(1){border-top:2px solid #22D3EE}
+.hstat:nth-child(2){border-top:2px solid #34D399}
+.hstat:nth-child(3){border-top:2px solid #FB7185}
+.hstat:nth-child(4){border-top:2px solid #FBBF24}
+.hstat b{font-size:clamp(19px,5vw,25px);line-height:1.2}
+.hstat span{font-size:clamp(8px,2vw,9px);letter-spacing:.35px}
+.header-updated{font-size:9.5px;margin-top:12px}
+main{width:100%}
+h2.section-title{font-size:18px;letter-spacing:-.35px}
+.search-wrap input{min-height:48px;padding-top:13px;padding-bottom:13px;font-size:14px}
+.chip-row{gap:8px;scrollbar-width:thin;scrollbar-color:rgba(34,211,238,.35) transparent}
+.chip{padding:9px 15px;font-size:12px;border-radius:999px}
+.chip.active{background:linear-gradient(135deg,#34D399,#14B8A6);border-color:#34D399;color:#04251F;box-shadow:0 5px 18px rgba(20,184,166,.2)}
+.filter-bar{gap:9px}
+.filter-toggle,select.loc-filter{min-height:46px;border-radius:14px!important;background:linear-gradient(145deg,var(--card),var(--card-alt));border:1px solid var(--line)}
+.action-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}
+.action-bar .action-btn{min-width:0;min-height:82px;justify-content:center;border-radius:17px;background:linear-gradient(150deg,var(--card-alt),var(--card));border:1px solid rgba(125,211,252,.19);box-shadow:0 8px 20px rgba(0,0,0,.16);font-size:11px;line-height:1.35}
+.action-btn svg{width:22px;height:22px;color:#34D399}
+.result-count{font-size:11px;font-weight:700;letter-spacing:.55px;margin:14px 2px 11px}
+.rec-card{padding:15px 14px;margin-bottom:12px;border-radius:18px!important;background:linear-gradient(145deg,#111B28,#0B1420);border:1px solid rgba(125,211,252,.16);border-left:5px solid var(--acc,#22D3EE);box-shadow:0 10px 24px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.025)}
+.rec-name{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.rec-tag{font-size:9px;padding:5px 9px;border-radius:999px;background:linear-gradient(135deg,#0D9488,#059669)}
+.rec-loc{font-size:12px;color:#5EEAD4;font-weight:700}
+.rec-meta{font-size:11.5px;line-height:1.65;gap:6px 12px}
+.rec-meta span b{font-size:11px}
+.rec-expand-toggle{color:#5EEAD4;font-weight:800}
+nav.tabbar{padding-top:5px;background:rgba(5,12,22,.95);border-top:1px solid rgba(34,211,238,.24);backdrop-filter:blur(20px)}
+nav.tabbar button{min-height:57px;font-size:10.5px;gap:5px}
+nav.tabbar button.active{color:#67E8F9}
+nav.tabbar button.active svg{color:#22D3EE;filter:drop-shadow(0 0 7px rgba(34,211,238,.45))}
+@media(max-width:390px){
+ .emblem{width:40px;height:40px}.htitle h1{font-size:17px}.htitle p{font-size:9px}
+ .hstat{padding:9px 3px}.hstat span{font-size:7.5px;letter-spacing:0}
+ .action-bar{gap:7px}.action-bar .action-btn{font-size:10px;min-height:76px}
+ .rec-meta{font-size:10.5px}
+}
+@media(min-width:760px){
+ main{max-width:1180px}
+ .header-row,.header-stats,.header-updated{max-width:1180px;margin-left:auto;margin-right:auto}
+ .header-stats{margin-top:24px}
+ .action-bar{grid-template-columns:repeat(3,minmax(130px,1fr));max-width:560px}
+ .rec-card{padding:18px 20px}
+}
+@media(prefers-reduced-motion:reduce){.header-net circle.pulse{animation:none}}
+
 </style>
 </head>
 <body>
