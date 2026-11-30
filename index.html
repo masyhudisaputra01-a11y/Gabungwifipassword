@@ -1110,6 +1110,7 @@ function renderRingkasan(){
 
     <div class="r-section-title">Aktivitas Terbaru</div>
     <div class="r-activity-list">${activityHtml}</div>
+    <button type="button" class="btn-full-secondary" id="hubViewAllActivity" style="margin-top:8px;">Lihat Semua Aktivitas</button>
 
     <div style="margin-top:16px; padding:0 2px;">
       <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--ink-faint); margin-bottom:4px;">
@@ -1131,6 +1132,7 @@ function renderRingkasan(){
   });
   updateHubClock();
   const tn = document.getElementById('trashNudge'); if(tn) tn.addEventListener('click', openHubSettings);
+  const allAct = document.getElementById('hubViewAllActivity'); if(allAct) allAct.addEventListener('click',hubOpenFullActivity);
   const so = document.getElementById('alertOverdue'); if(so) so.addEventListener('click', () => jumpToExpiring('overdue'));
   const ss = document.getElementById('alertSoon'); if(ss) ss.addEventListener('click', () => jumpToExpiring('soon'));
 }
@@ -1303,6 +1305,71 @@ function closeModal(overlay){
   if(history.state && history.state.overlay === 'modal') history.back();
 }
 
+/* ================= FITUR LANJUTAN: NOTIFIKASI, AUDIT, BACKUP LOKAL ================= */
+const HUB_ADV = { notify:'hub_contract_notify_v1', schedule:'hub_local_backup_schedule_v1', last:'hub_local_backup_last_v1', snapshots:'hub_local_backup_snapshots_v1', sent:'hub_contract_notice_sent_v1' };
+function hubNotifyEnabled(){ return localStorage.getItem(HUB_ADV.notify)==='1'; }
+async function hubEnableNotifications(){
+  if(!('Notification' in window)){ showToast('Browser ini belum mendukung notifikasi'); return false; }
+  const permission = Notification.permission==='granted' ? 'granted' : await Notification.requestPermission();
+  if(permission!=='granted'){ showToast('Izin notifikasi belum diberikan'); return false; }
+  localStorage.setItem(HUB_ADV.notify,'1'); showToast('Pengingat kontrak diaktifkan'); hubCheckContractNotices(); return true;
+}
+function hubSendNotice(title, body, tag){
+  if(!hubNotifyEnabled() || !('Notification' in window) || Notification.permission!=='granted') return;
+  try{ if(document.visibilityState==='visible' && typeof Notification==='undefined') return; new Notification(title,{body,tag}); }catch(e){}
+}
+function hubCheckContractNotices(){
+  if(!hubNotifyEnabled()) return;
+  let records=[]; try{ records=JSON.parse(localStorage.getItem('sj_records_v1')||'[]'); }catch(e){}
+  let sent={}; try{ sent=JSON.parse(localStorage.getItem(HUB_ADV.sent)||'{}'); }catch(e){}
+  const today=new Date(); today.setHours(0,0,0,0); let changed=false;
+  records.forEach(r=>{
+    const raw=r['Tanggal Berakhir Kontrak']; if(!raw) return;
+    const d=new Date(raw); if(isNaN(d.getTime())) return; d.setHours(0,0,0,0);
+    const days=Math.round((d-today)/86400000);
+    if(![-1,0,1,7,14,30].includes(days)) return;
+    const id=String(r.id||r['Customer ID']||r['Nama Ruangan']||raw)+'|'+raw+'|'+days;
+    if(sent[id]) return;
+    const label=days<0?'telah lewat '+Math.abs(days)+' hari':days===0?'berakhir hari ini':`berakhir dalam ${days} hari`;
+    hubSendNotice(days<0?'Kontrak kedaluwarsa':'Pengingat kontrak',`${r['Nama Ruangan']||r['Customer ID']||'Layanan'} — ${label}`,id);
+    sent[id]=new Date().toISOString(); changed=true;
+  });
+  if(changed) localStorage.setItem(HUB_ADV.sent,JSON.stringify(sent));
+}
+function hubActivityAll(){
+  let a=[]; try{a=JSON.parse(localStorage.getItem('sj_audit_log_v1')||'[]').map(x=>({...x,src:'Data Jaringan'}));}catch(e){}
+  try{a=a.concat(JSON.parse(localStorage.getItem('wv_activity_log_v1')||'[]').map(x=>({...x,src:'WiFi Vault'})));}catch(e){}
+  return a.sort((x,y)=>new Date(y.ts)-new Date(x.ts));
+}
+function hubOpenFullActivity(){
+  const rows=hubActivityAll();
+  const html=rows.length?rows.slice(0,300).map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line);"><b>${escapeHtmlHub(x.action||'Aktivitas')}${x.detail?' — '+escapeHtmlHub(x.detail):''}</b><div class="helptext">${escapeHtmlHub(x.src)} · ${escapeHtmlHub(x.user||'Pengguna')} · ${x.ts?new Date(x.ts).toLocaleString('id-ID'):'Waktu tidak tersedia'}</div></div>`).join(''):'<div class="helptext">Belum ada aktivitas tercatat.</div>';
+  openModal(`<div class="modal-handle"></div><div class="modal-title">Log Aktivitas Lengkap</div><div class="helptext">Menampilkan hingga 300 aktivitas terbaru dari kedua modul.</div><div style="max-height:55vh;overflow:auto;">${html}</div><button class="btn-ghost" id="hubCloseActivity">Tutup</button>`).querySelector('#hubCloseActivity').addEventListener('click',e=>closeModal(e.target.closest('.modal-overlay')));
+}
+const HUB_BACKUP_KEYS=['sj_records_v1','wv_records_v1','sj_trash_v1','wv_trash_v1','sj_audit_log_v1','wv_activity_log_v1'];
+function hubCreateLocalSnapshot(silent=false){
+  const data={version:1,createdAt:new Date().toISOString(),items:{}};
+  HUB_BACKUP_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.items[k]=v;});
+  if(!Object.keys(data.items).length){if(!silent)showToast('Belum ada data untuk dicadangkan');return false;}
+  try{let arr=JSON.parse(localStorage.getItem(HUB_ADV.snapshots)||'[]');arr.unshift(data);arr=arr.slice(0,5);localStorage.setItem(HUB_ADV.snapshots,JSON.stringify(arr));localStorage.setItem(HUB_ADV.last,data.createdAt);if(!silent)showToast('Cadangan lokal berhasil dibuat');return true;}
+  catch(e){if(!silent)showToast('Penyimpanan penuh. Ekspor backup JSON/Drive disarankan.');return false;}
+}
+function hubRestoreLocalSnapshot(){
+  let arr=[];try{arr=JSON.parse(localStorage.getItem(HUB_ADV.snapshots)||'[]');}catch(e){}
+  if(!arr.length){showToast('Belum ada cadangan lokal');return;}
+  const item=arr[0];
+  if(!confirm('Pulihkan cadangan lokal tanggal '+new Date(item.createdAt).toLocaleString('id-ID')+'? Data saat ini pada modul terkait akan diganti.'))return;
+  try{Object.entries(item.items||{}).forEach(([k,v])=>localStorage.setItem(k,v));showToast('Data dipulihkan. Aplikasi akan dimuat ulang.');setTimeout(()=>location.reload(),700);}catch(e){showToast('Pemulihan gagal');}
+}
+function hubRunScheduledBackup(){
+  const mode=localStorage.getItem(HUB_ADV.schedule)||'off'; if(mode==='off')return;
+  const last=Date.parse(localStorage.getItem(HUB_ADV.last)||''); const age=Date.now()-(isNaN(last)?0:last);
+  const interval=mode==='daily'?86400000:7*86400000;
+  if(!last || age>=interval) hubCreateLocalSnapshot(true);
+}
+setInterval(()=>{hubCheckContractNotices();hubRunScheduledBackup();},60000);
+window.addEventListener('focus',()=>{hubCheckContractNotices();hubRunScheduledBackup();});
+
 document.getElementById('hubSettingsBtn').addEventListener('click', openHubSettings);
 
 function openHubSettings(){
@@ -1373,6 +1440,33 @@ function openHubSettings(){
     </div>
 
     <div class="settings-section">
+      <h3>Notifikasi Kontrak</h3>
+      <div class="settings-card" style="padding:12px 14px;">
+        <div class="helptext" style="margin-top:0;">Pengingat saat kontrak mendekati atau melewati tanggal akhir (30, 14, 7, 1 hari, dan hari H). Notifikasi memerlukan izin browser dan aplikasi/perangkat aktif.</div>
+        <button type="button" class="btn-full-secondary" id="hubNotifyBtn">${hubNotifyEnabled()?'Nonaktifkan':'Aktifkan'} Notifikasi Kontrak</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Backup Lokal Terjadwal</h3>
+      <div class="settings-card" style="padding:12px 14px;">
+        <div class="helptext" style="margin-top:0;">Menyimpan hingga 5 snapshot data dan log pada perangkat ini. Jadwal berjalan saat aplikasi dibuka/aktif. Ini bukan pengganti backup Google Drive atau ekspor file.</div>
+        <div class="settings-item"><span>Jadwal snapshot</span><select class="inline-select" id="hubLocalBackupSchedule"><option value="off">Nonaktif</option><option value="daily">Setiap hari</option><option value="weekly">Setiap minggu</option></select></div>
+        <div class="helptext" id="hubLocalBackupLast">${localStorage.getItem(HUB_ADV.last)?'Terakhir: '+new Date(localStorage.getItem(HUB_ADV.last)).toLocaleString('id-ID'):'Belum ada snapshot lokal'}</div>
+        <button type="button" class="btn-full-secondary" id="hubLocalBackupNow">Buat Backup Lokal Sekarang</button>
+        <button type="button" class="btn-full-secondary" id="hubLocalRestore">Pulihkan Snapshot Terbaru</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h3>Log &amp; Hak Akses</h3>
+      <div class="settings-card" style="padding:12px 14px;">
+        <div class="helptext" style="margin-top:0;">Log aktivitas gabungan tersedia untuk kedua modul. PIN Admin memiliki akses penuh; PIN Staff membatasi akses tertentu dan menyembunyikan password WiFi. Pengaturan akun terpisah per nama pengguna belum didukung karena aplikasi ini belum memakai server autentikasi.</div>
+        <button type="button" class="btn-full-secondary" id="hubFullActivityBtn">Lihat Semua Log Aktivitas</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
       <h3>Lainnya</h3>
       <div class="settings-card" style="padding:12px 14px;">
         <div class="helptext" style="margin-top:0;">Jika update terbaru belum muncul setelah mengganti file, gunakan ini untuk membersihkan cache secara paksa.</div>
@@ -1391,6 +1485,13 @@ function openHubSettings(){
     localStorage.setItem(HUB_AUTOLOCK_KEY, e.target.value);
     showToast('Pengaturan kunci otomatis disimpan');
   });
+  const notifyBtn=overlay.querySelector('#hubNotifyBtn');
+  notifyBtn.addEventListener('click',async()=>{if(hubNotifyEnabled()){localStorage.setItem(HUB_ADV.notify,'0');notifyBtn.textContent='Aktifkan Notifikasi Kontrak';showToast('Pengingat kontrak dinonaktifkan');}else{const ok=await hubEnableNotifications();if(ok)notifyBtn.textContent='Nonaktifkan Notifikasi Kontrak';}});
+  const schedule=overlay.querySelector('#hubLocalBackupSchedule');schedule.value=localStorage.getItem(HUB_ADV.schedule)||'off';
+  schedule.addEventListener('change',()=>{localStorage.setItem(HUB_ADV.schedule,schedule.value);hubRunScheduledBackup();showToast('Jadwal snapshot lokal disimpan');});
+  overlay.querySelector('#hubLocalBackupNow').addEventListener('click',()=>{if(hubCreateLocalSnapshot())overlay.querySelector('#hubLocalBackupLast').textContent='Terakhir: '+new Date().toLocaleString('id-ID');});
+  overlay.querySelector('#hubLocalRestore').addEventListener('click',hubRestoreLocalSnapshot);
+  overlay.querySelector('#hubFullActivityBtn').addEventListener('click',()=>{closeModal(overlay);hubOpenFullActivity();});
   overlay.querySelector('#hubBackupUploadBtn').addEventListener('click', () => { closeModal(overlay); hubBackupAll('upload'); });
   overlay.querySelector('#hubBackupDownloadBtn').addEventListener('click', () => { closeModal(overlay); hubBackupAll('download'); });
   overlay.querySelector('#hubExportBtn').addEventListener('click', () => { closeModal(overlay); exportCombinedExcel(); });
@@ -1489,6 +1590,7 @@ function boot(){
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => { reg.update().catch(()=>{}); }).catch(() => {}); });
   }
   setTimeout(refreshBadges, 800);
+  setTimeout(()=>{hubCheckContractNotices();hubRunScheduledBackup();}, 1500);
   setTimeout(checkPinMigration, 600);
   setTimeout(maybeShowOnboarding, 1200);
 }
